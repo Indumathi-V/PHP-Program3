@@ -1,0 +1,28 @@
+name: PHP Product Discount Enhancement Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Product Discount Enhancement test cases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout student repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Check PHP syntax
+        run: |
+          php -l display_discount.php
+          php -l tests/test_product_discount_enhancement.php
+
+      - name: Run automated test cases
+        run: php tests/test_product_discount_enhancement.php
